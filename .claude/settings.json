@@ -1,0 +1,240 @@
+{
+  "model": "claude-sonnet-4-20250514",
+  "permissions": {
+    "allow": [
+      "Bash(npm:*)",
+      "Bash(pnpm:*)",
+      "Bash(git:*)",
+      "Bash(cat:*)",
+      "Bash(ls:*)",
+      "Bash(grep:*)",
+      "Bash(npx:*)",
+      "Read",
+      "Write"
+    ],
+    "deny": [
+      "Bash(sudo:*)",
+      "Bash(rm -rf /)*"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [[ \"$CLAUDE_FILE_PATH\" == *.js ]] || [[ \"$CLAUDE_FILE_PATH\" == *.jsx ]]; then npx eslint --fix \"$CLAUDE_FILE_PATH\" 2>/dev/null || true; fi"
+          }
+        ]
+      }
+    ]
+  },
+  "rules": [
+    {
+      "pattern": "src/services/**/*.js",
+      "rules": [".claude/rules/service-rules.md"]
+    },
+    {
+      "pattern": "src/components/**/*.jsx",
+      "rules": [".claude/rules/component-rules.md"]
+    },
+    {
+      "pattern": "src/pages/**/*.jsx",
+      "rules": [".claude/rules/page-rules.md", ".claude/rules/component-rules.md"]
+    },
+    {
+      "pattern": "src/hooks/**/*.js",
+      "rules": [".claude/rules/component-rules.md"]
+    },
+    {
+      "pattern": "src/components/dispatch/**/*.jsx",
+      "rules": [".claude/rules/component-rules.md", ".claude/skills/business-flow/SKILL.md"]
+    },
+    {
+      "pattern": "src/components/Invoice/**/*.jsx",
+      "rules": [".claude/rules/component-rules.md", ".claude/skills/business-flow/SKILL.md"]
+    },
+    {
+      "pattern": "src/components/DriverApp/**/*.jsx",
+      "rules": [".claude/rules/component-rules.md", ".claude/skills/business-flow/SKILL.md"]
+    },
+    {
+      "pattern": "src/services/automation/**/*.js",
+      "rules": [".claude/rules/service-rules.md", ".claude/skills/business-flow/SKILL.md"]
+    }
+  ],
+  "subagents": {
+    "debugger": {
+      "trigger": "error|exception|bug|fix|動かない|壊れ|エラー",
+      "prompt": ".claude/subagents/debugger.md"
+    },
+    "reviewer": {
+      "trigger": "review|PR|レビュー|確認して|チェック",
+      "prompt": ".claude/subagents/reviewer.md"
+    },
+    "architect": {
+      "trigger": "architecture|scale|structure|設計|構造|アーキテクチャ",
+      "prompt": ".claude/subagents/architect.md"
+    },
+    "dba": {
+      "trigger": "db|database|sql|migration|supabase|rls|schema|テーブル|カラム|ポリシー",
+      "prompt": ".claude/subagents/dba.md"
+    },
+    "qa": {
+      "trigger": "test|e2e|qa|scenario|playwright|テスト|品質",
+      "prompt": ".claude/subagents/qa_engineer.md"
+    },
+    "dispatch_expert": {
+      "trigger": "配車|dispatch|ガント|gantt|運行|積地|卸地|運賃|配送",
+      "prompt": ".claude/subagents/dispatch_expert.md"
+    },
+    "billing_specialist": {
+      "trigger": "請求|billing|invoice|売上確定|sales|入金|payment|締め",
+      "prompt": ".claude/subagents/billing_specialist.md"
+    },
+    "customer_expert": {
+      "trigger": "顧客|customer|荷主|取引先|クライアント",
+      "prompt": ".claude/subagents/master_manager.md"
+    },
+    "vehicle_expert": {
+      "trigger": "車両|vehicle|トラック|truck|フォークリフト|forklift|車検|燃料|fuel",
+      "prompt": ".claude/subagents/vehicle_expert.md"
+    },
+    "employee_expert": {
+      "trigger": "社員|employee|ドライバー|driver|従業員|スタッフ|勤怠",
+      "prompt": ".claude/subagents/employee_expert.md"
+    },
+    "inventory_expert": {
+      "trigger": "在庫|inventory|備品|equipment|入庫|出庫|発注|stock|倉庫",
+      "prompt": ".claude/subagents/inventory_expert.md"
+    },
+    "quotation_expert": {
+      "trigger": "見積|quotation|quote|単価|price|料金",
+      "prompt": ".claude/subagents/quotation_expert.md"
+    },
+    "project_expert": {
+      "trigger": "案件|project|定期|スポット|契約",
+      "prompt": ".claude/subagents/project_expert.md"
+    },
+    "location_expert": {
+      "trigger": "拠点|location|倉庫|地点|住所",
+      "prompt": ".claude/subagents/location_expert.md"
+    },
+    "inspection_expert": {
+      "trigger": "点検|inspection|車検|整備|メンテナンス|日常点検|月次点検",
+      "prompt": ".claude/subagents/inspection_expert.md"
+    },
+    "expense_expert": {
+      "trigger": "経費|expense|精算|立替|領収書|receipt|交通費",
+      "prompt": ".claude/subagents/expense_expert.md"
+    },
+    "report_expert": {
+      "trigger": "集計|report|レポート|分析|analytics|統計|月次|日次",
+      "prompt": ".claude/subagents/report_expert.md"
+    },
+    "api_expert": {
+      "trigger": "API|連携|integration|freee|KING OF TIME|WMS|EDI|外部|同期",
+      "prompt": ".claude/subagents/api_integration_expert.md"
+    },
+    "matching_expert": {
+      "trigger": "マッチング|matching|空車|求車|求荷|freight",
+      "prompt": ".claude/subagents/matching_expert.md"
+    },
+    "search_expert": {
+      "trigger": "検索|search|統合検索|フィルター|filter|絞り込み",
+      "prompt": ".claude/subagents/search_expert.md"
+    },
+    "settings_expert": {
+      "trigger": "設定|settings|config|環境設定|システム設定|会社設定",
+      "prompt": ".claude/subagents/settings_expert.md"
+    },
+    "manual_expert": {
+      "trigger": "マニュアル|manual|ヘルプ|help|使い方|操作方法|ガイド",
+      "prompt": ".claude/subagents/manual_expert.md"
+    },
+    "industry_expert": {
+      "trigger": "業種|industry|業界|分類",
+      "prompt": ".claude/subagents/industry_expert.md"
+    },
+    "master_manager": {
+      "trigger": "マスタ|master",
+      "prompt": ".claude/subagents/master_manager.md"
+    },
+    "ui_designer": {
+      "trigger": "デザイン|design|UI|見た目|レイアウト|layout|色|余白|カード|美しい|おしゃれ|かっこいい",
+      "prompt": ".claude/subagents/ui_designer.md"
+    },
+    "ux_specialist": {
+      "trigger": "操作性|usability|UX|使いやすさ|使いにくい|わかりにくい|導線|直感的|エラー|ローディング",
+      "prompt": ".claude/subagents/ux_specialist.md"
+    },
+    "mobile_expert": {
+      "trigger": "モバイル|mobile|スマホ|レスポンシブ|responsive|タブレット|ドライバーアプリ",
+      "prompt": ".claude/subagents/mobile_expert.md"
+    },
+    "performance_expert": {
+      "trigger": "遅い|slow|パフォーマンス|performance|速度|最適化|optimize|重い",
+      "prompt": ".claude/subagents/performance_expert.md"
+    },
+    "accessibility_expert": {
+      "trigger": "アクセシビリティ|accessibility|a11y|キーボード|スクリーンリーダー|コントラスト|フォーカス",
+      "prompt": ".claude/subagents/accessibility_expert.md"
+    },
+    "security_expert": {
+      "trigger": "セキュリティ|security|脆弱性|認証|認可|RLS|XSS|権限|permission",
+      "prompt": ".claude/subagents/security_expert.md"
+    },
+    "facilitator": {
+      "trigger": "どうしたら|どっち|選択|提案|相談|確認|方針|進め方|優先",
+      "prompt": ".claude/subagents/facilitator.md"
+    },
+    "product_owner": {
+      "trigger": "roadmap|spec|requirement|why|business|direction|なぜ|仕様|要件",
+      "prompt": ".claude/subagents/product_owner.md"
+    },
+    "spec_keeper": {
+      "trigger": "doc|documentation|consistency|ドキュメント|整合性",
+      "prompt": ".claude/subagents/spec_keeper.md"
+    },
+    "domain_expert": {
+      "trigger": "domain|logic|rule|legal|ルール|法規|ビジネスロジック",
+      "prompt": ".claude/subagents/domain_expert.md"
+    },
+    "onboarding_wizard": {
+      "trigger": "初めて|初心者|わからない|始め方|チュートリアル|getting started|onboarding",
+      "prompt": ".claude/subagents/onboarding_wizard.md"
+    },
+    "context_helper": {
+      "trigger": "この画面|ここ|今|何|説明して|意味|用語|教えて",
+      "prompt": ".claude/subagents/context_helper.md"
+    },
+    "ai_assistant": {
+      "trigger": "アシスタント|assistant|相談|聞きたい|困った|どうすれば|できる？",
+      "prompt": ".claude/subagents/ai_assistant.md"
+    }
+  },
+  "skills": {
+    "business-flow": {
+      "description": "SmartDispatch業務フロー理解・メニュー連動確認",
+      "trigger": "連動|フロー|影響|関連|業務",
+      "path": ".claude/skills/business-flow/SKILL.md"
+    }
+  },
+  "conversation": {
+    "style": "collaborative",
+    "confirmBefore": [
+      "delete",
+      "destructive_change",
+      "multi_file_edit",
+      "external_api_change",
+      "security_change",
+      "database_change"
+    ],
+    "reportAfter": [
+      "implementation_complete",
+      "significant_change",
+      "error_found"
+    ]
+  }
+}
